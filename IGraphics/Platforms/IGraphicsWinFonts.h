@@ -55,6 +55,10 @@ struct HFontHolder
     GetObjectW(hfont, sizeof(LOGFONTW), &lFont);
     mHFont = CreateFontIndirectW(&lFont);
   }
+  // STUDIO PATCH (leak B, Nov 2026)
+  ~HFontHolder() { DeleteObject(mHFont); }
+  HFontHolder(const HFontHolder&) = delete;
+  HFontHolder& operator=(const HFontHolder&) = delete;
   
   HFONT mHFont;
 };

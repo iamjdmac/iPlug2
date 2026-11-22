@@ -2041,10 +2041,11 @@ void IGraphicsWin::StartVBlankThread(HWND hWnd)
 
 void IGraphicsWin::StopVBlankThread()
 {
-  if (mVBlankThread != INVALID_HANDLE_VALUE)
+  if (mVBlankThread && mVBlankThread != INVALID_HANDLE_VALUE)
   {
     mVBlankShutdown = true;
     ::WaitForSingleObject(mVBlankThread, 10000);
+    ::CloseHandle(mVBlankThread); // STUDIO PATCH (leak A, Nov 2026)
     mVBlankThread = INVALID_HANDLE_VALUE;
     mVBlankWindow = 0;
   }
